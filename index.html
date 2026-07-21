@@ -254,6 +254,57 @@
             <ul class="interests-list">
                 <li class="interest-item">
                     <div class="interest-header">
+                        <span class="interest-title">World Models</span>
+                        <button class="interest-toggle" aria-label="Toggle description">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="interest-description">
+                        Developing <b>world models</b> as the centerpiece of generalist intelligence: <b>efficient world
+                            dynamics models</b> that learn the structure of reality from multimodal experience and
+                        generate <b>latent video</b> futures, an internal simulator the agent can imagine and plan
+                        within.
+                        The core is built on <b>latent video language models</b> that unify perception, language, and
+                        prediction in a shared latent space, augmented with <b>long-term memory</b> so experience
+                        accumulates and compounds across long horizons.
+                        <b>Monte Carlo Tree Search</b> guided by <b>learned value functions</b> performs deep lookahead
+                        search inside the world model, while an <b>inverse dynamics action flow model</b> converts
+                        imagined futures into executable action chunks.
+                        The full agent, world model, search, and policy
+                        together, is then trained through open-ended <b>self-play RL</b>, an autocurriculum generating
+                        unlimited experiential data that lets the agent iteratively discover novel strategies and scale
+                        to superhuman capabilities unattainable from static datasets alone.
+                    </div>
+                </li>
+
+                <li class="interest-item">
+                    <div class="interest-header">
+                        <span class="interest-title">Humanoid Robotics</span>
+                        <button class="interest-toggle" aria-label="Toggle description">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="interest-description">
+                        The humanoid is the <b>premier embodiment</b>: our world, its tools, spaces, and tasks, was
+                        built by and for the human form, so a capable humanoid can step into virtually any human
+                        activity without redesigning the environment.
+                        What unlocks it is the AI: a <b>whole-body generalist architecture</b> capable of performing
+                        <b>any task, in any environment, under any embodiment</b>, directly from <b>natural language
+                            instructions</b>, extending the world-model agent into physical reality.
+                        An intelligence general enough to master the humanoid would, by the same token, power other
+                        embodiments such as <b>drones and autonomous vehicles</b>.
+                        The architecture is <b>modular and hierarchical</b>, spanning multiple timescales, from slow
+                        deliberate reasoning and planning down to high-frequency reflexive <b>whole-body control</b>.
+                        Control itself is a joint generative process: the <b>world dynamics model</b> generates
+                        <b>latent video</b> futures, while the morphology-grounded <b>inverse dynamics action flow
+                            model</b> produces the required <b>sequence of whole-body actions</b>, enabling
+                        <b>zero-shot generalization</b> in unstructured real-world environments without explicit reward
+                        engineering or task-specific fine-tuning.
+                    </div>
+                </li>
+
+                <li class="interest-item">
+                    <div class="interest-header">
                         <span class="interest-title">Recursive Self-Improvement</span>
                         <button class="interest-toggle" aria-label="Toggle description">
                             <i class="fas fa-chevron-down"></i>
@@ -263,71 +314,15 @@
                         Architecting <b>autonomous recursive evolution</b>, infrastructure where agents design their own
                         <b>successor architectures</b>.
                         Focus on stabilizing post-training feedback loops where models fork, optimize, and merge
-                        weights, creating a
-                        flywheel of capability scaling that remains <b>interpretable and steerable</b>.
-                    </div>
-                </li>
-
-                <li class="interest-item">
-                    <div class="interest-header">
-                        <span class="interest-title">Self-Play, Model-based RL & Generalist Agents</span>
-                        <button class="interest-toggle" aria-label="Toggle description">
-                            <i class="fas fa-chevron-down"></i>
-                        </button>
-                    </div>
-                    <div class="interest-description">
-                        Developing a generalist cognitive core as a foundation for generalist agents. The architecture
-                        integrates
-                        <b>large multimodal VLMs</b> with <b>efficient world dynamics models</b> and <b>long-term
-                            memory</b>
-                        to ground the agent in reality and past experiences.
-                        By leveraging <b>Monte Carlo Tree Search</b> guided by <b>VLM-based value functions</b>, the system
-                        performs deep lookahead
-                        search.
-                        An <b>inverse dynamics action flow model</b> produces the required action chunks to execute the strategies found.
-                        When embedded in an open-ended <b>self-play RL</b> environment, this creates an autocurriculum
-                        with unlimited experiential data, allowing
-                        the agent to iteratively discover novel strategies and scale its capabilities to superhuman
-                        levels unattainable by static datasets or traditional model-based RL alone.
-                    </div>
-                </li>
-
-                <li class="interest-item">
-                    <div class="interest-header">
-                        <span class="interest-title">Embodied Foundation Models & Whole-Body Control</span>
-                        <button class="interest-toggle" aria-label="Toggle description">
-                            <i class="fas fa-chevron-down"></i>
-                        </button>
-                    </div>
-                    <div class="interest-description">
-                        Extending the generalist cognitive core into physical reality. Focusing on
-                        <b>cross embodiment</b> where generalist architectures are deployed across diverse morphologies,
-                        including humanoids, drones, and autonomous vehicles.
-
-                        The full architecture treats control as a joint generative process: the <b>efficient world dynamics model</b>
-                        generates <b>latent video</b> futures, while the morphology-grounded <b>inverse dynamics action flow model</b>
-                        produces the required <b>sequence of actions</b>.
-                        This paradigm enables <b>zero-shot generalization</b> in unstructured real-world environments
-                        without the need for explicit reward engineering or task-specific fine-tuning.
-                    </div>
-                </li>
-
-                <li class="interest-item">
-                    <div class="interest-header">
-                        <span class="interest-title">Open-Ended Optimization</span>
-                        <button class="interest-toggle" aria-label="Toggle description">
-                            <i class="fas fa-chevron-down"></i>
-                        </button>
-                    </div>
-                    <div class="interest-description">
-                        Exploring algorithms that prioritize <b>novelty and diversity</b> to discover complex behaviors
-                        outside
-                        the
-                        training distribution. Moving beyond objective-based gradient descent to use <b>evolutionary
-                            dynamics</b> for automated
-                        <b>architecture search</b> and <b>curriculum generation</b>,
-                        drawing inspiration from natural evolution and its power
-                        to create complex well-adapted organisms from simple building blocks.
+                        weights, creating a flywheel of capability scaling that remains <b>interpretable and
+                            steerable</b>.
+                        But a flywheel that merely hill-climbs a fixed objective eventually saturates: sustained
+                        self-improvement requires discovering <b>genuinely novel designs</b>, not just refining the
+                        current one.
+                        This is where <b>open-ended optimization</b> enters: <b>evolutionary dynamics</b> that reward
+                        <b>novelty and diversity</b> rather than a static metric, letting each generation of the loop
+                        search an ever-widening space of <b>architectures</b> and <b>curricula</b>, the same force by
+                        which natural evolution created complex well-adapted organisms from simple building blocks.
                     </div>
                 </li>
 
