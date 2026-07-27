@@ -1,0 +1,318 @@
+% =====================================================================
+%  Josias Moukpe — Resume / CV
+%  Output: resume_cv.pdf
+%
+%  ENGINE: XeLaTeX or LuaLaTeX — NOT pdflatex (it uses fontspec with a
+%  system TrueType font). Verified with:
+%      tectonic -X compile resume_cv.tex     (XeTeX; 0 warnings)
+%      xelatex resume_cv.tex  /  lualatex resume_cv.tex
+%  On Overleaf: Menu > Compiler > XeLaTeX (or LuaLaTeX).
+%
+%  FONT: Fira Code (Regular + Bold) must be installed system-wide.
+%      macOS:  brew install --cask font-fira-code
+%      else:   https://github.com/tonsky/FiraCode/releases
+%  If it is missing, comment out the \setmainfont block below and the
+%  document falls back to the default roman (layout will shift).
+%
+%  PROVENANCE: reconstructed from the original resume_cv.pdf (built with
+%  LuaTeX 1.16.0, 2025-12-23) after the original source was lost. Every
+%  dimension marked "measured" was recovered from that PDF's content
+%  stream, so lengths are given in bp (PDF points), not TeX pt.
+% =====================================================================
+
+\documentclass[10pt]{article}
+
+% --- page ------------------------------------------------------------
+% Measured: text block x = 36..576 bp (textwidth 540bp = 7.5in);
+% first baseline of the title at y = 758.38, last baseline at y = 44.20.
+\usepackage[
+  letterpaper,
+  left=0.5in, right=0.5in,
+  top=21.69bp,       % puts the \Large title baseline at y=758.38 (measured)
+  bottom=0.5in,      % see "ONE-PAGE FIT" note at the bottom of this file
+]{geometry}
+
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% --- fonts -----------------------------------------------------------
+% The original set a monospace face as the *main* font and left math to
+% Computer Modern (that is why the "|" separators and the level-2 "o"
+% bullets are CMSY glyphs). Fira Code's em advance is 1260/2048 = 0.6152,
+% which reproduces the original line breaks exactly — do not add Scale.
+% Fira Code is a coding font, so its arrow/operator ligatures are switched
+% off (they live in `calt`, not `liga`).
+% WordSpace={1,0,0} makes the interword space rigid (natural width, no
+% stretch, no shrink). This is the single most important setting for
+% matching the original: every measured gap there is exactly one space
+% advance (5.5165bp at 9pt), and two lines consequently run ~4.3bp past
+% the right margin rather than being squeezed to fit.
+% UprightFont/BoldFont are named explicitly: Fira Code ships Light, Retina,
+% Medium and SemiBold under the same family name, and a bare family lookup
+% silently resolves to Light + Retina instead of Regular + Bold.
+\setmainfont{Fira Code}[
+  UprightFont = {* Regular},
+  BoldFont    = {* Bold},
+  Ligatures   = NoCommon,
+  RawFeature  = {-calt},
+  WordSpace   = {1,0,0},
+]
+% No system-wide install (e.g. Overleaf)? Upload FiraCode-Regular.ttf and
+% FiraCode-Bold.ttf beside this file and swap the block above for:
+%   \setmainfont{FiraCode}[
+%     Extension = .ttf, UprightFont = *-Regular, BoldFont = *-Bold,
+%     Ligatures = NoCommon, RawFeature = {-calt},
+%   ]
+
+% --- colour ----------------------------------------------------------
+\definecolor{accent}{HTML}{2563EB}   % measured: 0.14511 0.38824 0.92157 rg
+\hypersetup{
+  colorlinks = true,
+  urlcolor   = accent,
+  linkcolor  = accent,
+  pdftitle   = {Josias Moukpe — Senior AI/ML Research Scientist},
+  pdfauthor  = {Josias Moukpe},
+}
+
+% --- section headings ------------------------------------------------
+% Measured: heading is \normalsize\bfseries (10pt); a 0.4bp rule sits
+% 3.79bp below the heading baseline and spans the full 540bp text width.
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{}[{\vspace{-8.0pt}\rule{\linewidth}{0.4bp}}]
+% before-sep 6.82bp: measured baseline-to-baseline gap is 18.77bp, of which
+% 11.95bp is the \normalsize \baselineskip. The rule is part of the title
+% block above, so after-sep only trims the remainder.
+\titlespacing*{\section}{0pt}{6.82bp}{0.36bp}   % {left}{before}{after}
+
+% --- lists -----------------------------------------------------------
+% Measured indents: level-1 label at x=36, its text at x=46.50 (10.50bp);
+% level-2 label at x=46.50, its text at x=56.09 (9.59bp). Body text runs to
+% the full 576bp; only the right-aligned entry columns stop at 570.24bp, so
+% that 5.76bp inset lives in \entry (below), not in the list margins.
+\setlist[itemize,1]{
+  label       = \textbullet,
+  leftmargin  = 10.50bp,
+  labelsep    = 4.98bp,
+  % LaTeX suppresses a list's *top* space when it directly follows a
+  % heading (\@nobreak), but always adds \topsep+\partopsep at the bottom.
+  % That asymmetry is what produces the original's wider gap before a
+  % section that follows a list (21.26bp) than one following a paragraph
+  % (18.77bp), so \partopsep is what closes it.
+  topsep      = 1.92bp,
+  partopsep   = 5.89bp,   % closing skip = topsep+partopsep = 7.81bp
+  parsep      = 0pt,
+  itemsep     = -0.5bp,   % measured inter-item baseline gap: 10.46bp
+}
+\setlist[itemize,2]{
+  label      = $\circ$,
+  leftmargin = 9.59bp,
+  labelsep   = 5.11bp,
+  topsep     = 1.92bp,   % measured: role line -> first sub-bullet = 12.88bp
+  partopsep  = 0pt,      % these start in horizontal mode, so none applies
+  parsep     = 0pt,
+  itemsep    = -2bp,      % measured inter-item baseline gap: 8.97bp
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% --- paragraph shape ------------------------------------------------
+% Ragged right with rigid spaces (see WordSpace above) reduces TeX's line
+% breaker to plain greedy fill: each line takes words until the next one does
+% not fit, and no space is ever stretched or squeezed. That is what the
+% original's measurements show.
+\raggedright
+\frenchspacing        % one space after a full stop, as measured
+\hyphenpenalty=10000  % the original never hyphenates ("Architecture")
+\exhyphenpenalty=10000  % ...nor breaks at existing hyphens ("DO-178C")
+
+% --- entry helpers ---------------------------------------------------
+% An experience entry is a two-line header inside a \parbox[c], which is
+% what vertically centres the bullet between the two lines in the
+% original (and on the middle line of the multi-line Education block).
+% \entrywidth is \linewidth less the measured 5.76bp right inset, which is
+% what puts the right-aligned column at x=570.24.
+\newlength{\entrywidth}
+\newcommand{\entrybox}[1]{%
+  \setlength{\entrywidth}{\dimexpr\linewidth-5.76bp\relax}%
+  \parbox[c]{\entrywidth}{\raggedright #1}%
+}
+% #1 organisation (black bold), #2 location, #3 role (accent bold, as in the
+% original), #4 dates.
+\newcommand{\entry}[4]{%
+  \item\entrybox{%
+    \textbf{#1}\hfill #2\\
+    \textbf{\textcolor{accent}{#3}}\hfill #4%
+  }%
+}
+% Detail bullets under an entry. The trailing \addvspace sets the measured
+% 14.24bp gap from an entry's last detail line to the next entry's header.
+% It is smaller than the level-1 list's own closing skip (9.31bp), so where
+% a details list is the last thing in a section it changes nothing.
+\newenvironment{details}{\begin{itemize}}{\end{itemize}\addvspace{4.07bp}}
+% "Bold lead-in: rest of the sentence." — used by skills and details.
+\newcommand{\lead}[1]{\textbf{#1}}
+
+\begin{document}
+\small
+
+% =====================================================================
+%  HEADER
+% =====================================================================
+% The header sits at \normalsize (10pt); only the body below is \small (9pt).
+{\centering\normalsize
+  {\Large\bfseries Josias Moukpe, Senior AI/ML Research Scientist}\\[2bp]
+  \href{mailto:josiasmoukpe@gmail.com}{josiasmoukpe@gmail.com} $|$
+  % GitHub hidden for now -- uncomment this line (and it re-inserts its own
+  % "|" separator) to restore it:
+  % \href{https://github.com/ERUD1T3}{github.com/ERUD1T3} $|$
+  \href{https://jomoukpe.me}{jomoukpe.me}\par
+}
+
+% =====================================================================
+\section*{Professional Summary}
+
+Senior AI/ML scientist with a proven record of translating cutting-edge
+deep learning research into scalable, production-grade systems. Combines
+NASA-honed scientific rigor with the agile execution of an NVIDIA
+Inception founder to design, build, and deploy robust AI solutions.
+
+% =====================================================================
+\section*{Skills}
+
+\begin{itemize}
+  \item \lead{AI Research \& Core}: Generative AI (LLMs, Diffusion, RAG),
+    Autonomous Agents, Representation Learning, Computer Vision
+    (Segmentation, OCR), Time-Series Forecasting, Reinforcement Learning,
+    Self-Supervised Learning, Multimodal Agentic Systems, Genetic
+    Algorithms, Prompt Engineering.
+
+  \item \lead{Model Development}: PyTorch, TensorFlow, Keras, HuggingFace
+    (Transformers, PEFT/LoRA, Accelerate, Diffusers), LangChain,
+    Ultralytics (YOLO), WandB, OpenCV, NumPy/SciPy.
+
+  \item \lead{Engineering \& MLOps}: Python, C++, SQL/NoSQL, MLOps
+    (Docker, K8s, CI/CD), Model Serving (FastAPI, vLLM, ONNX),
+    Distributed Training, Quantization, Vector Databases
+    (Pinecone/Chroma), Cloud Architecture (AWS/GCP).
+\end{itemize}
+% The original leaves 21.26bp before the next heading here, 1.5bp more than
+% after the Experience/Education lists. \addvspace takes the max, so this
+% raises only this one boundary.
+\addvspace{9.31bp}
+
+% =====================================================================
+\section*{Experience}
+
+\begin{itemize}
+
+  \entry{Algorithmic Research Group (Open Philanthropy / Coefficient Giving Grant)}{Remote}
+        {Senior Machine Learning Researcher}{Jan 2025 -- Nov 2025}
+  \begin{details}
+    \item \lead{Recursive Self-Improvement (RSI) Benchmarking}: Led
+      initiatives to benchmark Frontier LLMs on autonomous ML research
+      capabilities. Developed novel tooling and evaluation environments
+      to quantify model performance on complex in-the-wild research tasks.
+    \item \lead{AI Scientist Roadmap}: Investigated theoretical and
+      engineering pathways to enable recursive self-improvement. Analyzed
+      the gap between current code generation capabilities and true
+      autonomous scientific discovery to define requirements for
+      self-evolving systems.
+  \end{details}
+
+  \entry{NASA (Space Technology Research Grant)}{Melbourne, FL, USA}
+        {Machine Learning Researcher}{Aug 2023 -- Aug 2025}
+  \begin{details}
+    \item \lead{Dataset Build and Analysis}: Constructed high-fidelity
+      datasets of solar events (2010--2017) combining CME events and
+      particle flux time series. Implemented stratified sampling
+      strategies to preserve distribution across training/testing splits,
+      enabling robust model evaluation.
+    \item \lead{Objective and Architecture Modeling}: Architected Deep
+      Learning models and training objectives for forecasting rare Solar
+      Energetic Particle (SEP) events. Overcame high data imbalance
+      (>1000:1) by developing
+      \href{https://arxiv.org/abs/2509.16339}{\textbf{CISIR}}, ensuring mission-critical
+      reliability for space assets.
+  \end{details}
+
+  \entry{Make-Print (NVIDIA Inception)}{Melbourne, FL, USA}
+        {Cofounder \& CTO}{Sep 2021 -- July 2025}
+  \begin{details}
+    \item \lead{AI Product Leadership}: Spearheaded R\&D for the
+      ``Auto-Quoting Assistant,'' an AI-driven tool that automates the
+      prototyping workflow by generating instant, accurate quotes from 3D
+      models and shop cost structures. Led the engineering team to deliver
+      a production-grade platform integrated with inventory and project
+      management.
+    \item \lead{Strategic Growth}: Secured acceptance into the
+      \textbf{NVIDIA Inception} startup program and obtained grant
+      funding. Executed digital strategies that established industry
+      thought leadership.
+  \end{details}
+
+  \entry{Collins Aerospace (RTX)}{Melbourne, FL, USA}
+        {Associate Software Engineer}{Jun 2020 -- Aug 2021}
+  \begin{details}
+    \item \lead{Safety-Critical Engineering}: Developed testing frameworks
+      for the Airborne Collision Avoidance System (ACAS-X) and C919
+      aircraft, ensuring strict compliance with FAA safety standards
+      (DO-178C/DO-254).
+  \end{details}
+
+\end{itemize}
+
+% =====================================================================
+\section*{Education}
+
+\begin{itemize}
+  \item\entrybox{%
+    \textbf{Florida Institute of Technology}\hfill Melbourne, FL, USA\\
+    % Ph.D. line hidden for now. NOTE: it also carried the "Available for
+    % Full-Time Work" line. Uncomment to restore both (it ends in \\, so the
+    % M.S. line below stays correct either way):
+    % \textbf{Ph.D. Candidate, Computer Science} (ABD) -- Available for Full-Time Work\hfill Dec 2026\\
+    \textbf{M.S., Computer Science}, Summa Cum Laude -- Concentration: Artificial Intelligence\hfill May 2026\\
+    \textbf{B.S., Computer Engineering}, Summa Cum Laude -- Minors: CS \& Comp. Math\hfill May 2020%
+  }
+\end{itemize}
+
+% =====================================================================
+\section*{Selected Publications}
+
+\begin{itemize}[itemsep=-2bp]   % measured inter-item baseline gap: 8.97bp
+  \item \lead{Highly Imbalanced Regression with Tabular Data in SEP and
+    Other Applications}: \textbf{J. Moukpe}, P. K. Chan, and M. Zhang.
+    24th IEEE International Conference on Machine Learning and
+    Applications (ICMLA), 2025.
+
+  \item \lead{LEVIOSA: Natural Language-Based UAV Trajectory Generation}:
+    G. Aikins, M. P. Dao, \textbf{J. Moukpe}, T. C. Eskridge, and
+    K. Nguyen. MDPI Electronics, Vol. 13, Issue 22 (Special Issue: Deep
+    Learning for UAVs and Drone Applications), 4508, 2024.
+
+  \item \lead{Human-AI Teamwork Interface Design Using Patterns of
+    Interactions}: K. Momose, R. Mehta, \textbf{J. Moukpe},
+    T. R. Weekes, and T. C. Eskridge. International Journal of
+    Human--Computer Interaction (Taylor \& Francis), 2024.
+\end{itemize}
+
+\end{document}
+
+% =====================================================================
+%  ONE-PAGE FIT  (measured, not estimated)
+%  The original filled the page almost exactly: last baseline at y=44.20
+%  with a 0.5in bottom margin. Commenting out the Ph.D. line and adding the
+%  M.S. line is a net wash, so the original 0.5in bottom margin still fits:
+%  last baseline is now y=43.19, i.e. ~7bp of slack -- room for roughly half
+%  a line, no more.
+%
+%  Uncommenting the Ph.D. line again costs one 10.96bp line and will NOT
+%  fit at 0.5in. Reclaim space in this order:
+%    1. bottom margin: 0.5in -> 0.4in         (+7.2bp)
+%    2. \titlespacing before: 6.82bp -> 5.5bp (+6.6bp over 5 sections)
+%    3. top margin: 21.69bp -> 18bp           (+3.7bp)
+%  Any of these is invisible at a glance; all three together buy ~17bp.
+% =====================================================================
