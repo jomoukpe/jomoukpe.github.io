@@ -1,0 +1,17 @@
+# macOS Finder metadata. These are per-folder view settings (icon positions,
+# sort order, window size) that Finder rewrites whenever you open a folder.
+# They also leak the directory's filenames, and this repo is published in
+# full by .github/workflows/static.yml, so keep them out.
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# LaTeX build artefacts from assets/resume_cv.tex. The .pdf is intentionally
+# tracked, so it is not listed here.
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
