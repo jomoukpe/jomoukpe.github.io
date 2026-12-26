@@ -1,8 +1,8 @@
 # Josias Moukpe - Personal Website
 
-Personal website and portfolio for Josias Moukpe, Senior AI/ML Research Scientist.
+Personal website and portfolio for Josias Moukpe, AI researcher and founder.
 
-**Live Site:** [jomoukpe.github.io](https://jomoukpe.github.io)
+**Live site** [jomoukpe.me](https://jomoukpe.me/)
 
 ## Overview
 
@@ -24,7 +24,7 @@ This is a modern, responsive academic personal website built with vanilla HTML, 
 
 ### Content Sections
 1. **Bio** - Professional summary with links to affiliations (NASA, NVIDIA Inception, Algorithmic Research Group)
-2. **Research Interests** - SICC, AI Agents, Open-Ended Optimization, Recursive Self-Improvement, Humanoid Robots, Autonomous Vehicles, Additive Manufacturing
+2. **Research Interests** - World models, humanoid robotics and recursive self-improvement
 3. **Open to Opportunities** - Call-to-action for collaboration and employment
 4. **Recent Updates** - Interactive timeline of career milestones
 5. **Selected Works** - Publications, products, and projects with color-coded categories
@@ -129,7 +129,15 @@ npx http-server
 
 ## Deployment
 
-Hosted on GitHub Pages. Automatic deployment on push to `main` branch.
+[GitHub Pages](.github/workflows/static.yml) publishes the static files on pushes to `master` or a manual workflow run.
+
+## Profile and search
+
+The homepage uses [ProfilePage and Person microdata](https://developers.google.com/search/docs/appearance/structured-data/profile-page) on the visible name, portrait, biography, publication bylines and profile links. Mark only verified personal profiles with `itemprop="sameAs"`. Keep publication names faithful to the cited papers.
+
+The canonical URL is [https://jomoukpe.me/](https://jomoukpe.me/). Open Graph supplies the title, description and portrait for sharing. X uses the summary card. Update `sitemap.xml` when adding public portfolio pages. Use the directory URL for an index page.
+
+Run `python3 tests/check_profile.py` from the root to check the static metadata and links without network access. After publication, [URL Inspection](https://support.google.com/webmasters/answer/9012289) can show the address Google chose. Search results and link previews may change independently.
 
 ## Credits
 
@@ -147,8 +155,8 @@ All rights reserved. Content and design © 2025 Josias Moukpe.
 - **Email:** josiasmoukpe@gmail.com
 - **Google Scholar:** [Profile](https://scholar.google.com/citations?user=W1DOvzUAAAAJ)
 - **GitHub:** [@ERUD1T3](https://github.com/ERUD1T3)
-- **LinkedIn:** [Josias Moukpe](https://www.linkedin.com/in/josias-moukpe/)
-- **X/Twitter:** [@josiasmoukpe](https://twitter.com/josiasmoukpe)
+- **LinkedIn:** [Josias Moukpe](https://www.linkedin.com/in/jmoukpe/)
+- **X/Twitter:** [@jomoukpe](https://x.com/jomoukpe)
 
 ---
 
