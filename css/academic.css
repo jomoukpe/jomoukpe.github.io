@@ -409,12 +409,10 @@ ul, ol {
 }
 
 .bio-links {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+    display: grid;
+    gap: 0.5rem;
     margin-top: 1.5rem;
     font-size: 0.85rem;
-    flex-wrap: wrap;
 }
 
 .bio-links a {
@@ -428,14 +426,10 @@ ul, ol {
     text-decoration: underline;
 }
 
-.link-separator {
-    color: var(--text-muted);
-}
-
 .link-group {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
 }
 
 .bio-text p {
@@ -1374,14 +1368,9 @@ ul, ol {
         order: 2;
     }
 
-    .bio-links {
-        flex-direction: column;
+    .link-group {
         justify-content: center;
-        gap: 0.5rem;
-    }
-
-    .desktop-only {
-        display: none;
+        column-gap: 1rem;
     }
 
     .opportunity-card {

@@ -1,12 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" itemscope itemtype="https://schema.org/ProfilePage">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Josias Moukpe | Senior AI/ML Research Scientist</title>
-    <meta name="description"
-        content="Josias Moukpe - Senior AI/ML Research Scientist. Ph.D. Candidate (ABD) at Florida Institute of Technology. Research in generative AI, autonomous agents, recursive self-improvement, and multimodal systems.">
+    <title>Josias Moukpe | AI Researcher and Founder</title>
+    <meta name="description" content="Josias Moukpe studies how AI agents plan, learn and act in the physical world. Explore his research on world models, humanoid robotics and self-improvement.">
+    <link rel="canonical" href="https://jomoukpe.me/">
+
+    <!-- Link previews use the same portrait and introduction as the profile. -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://jomoukpe.me/">
+    <meta property="og:title" content="Josias Moukpe | AI Researcher and Founder">
+    <meta property="og:description" content="Josias Moukpe studies how AI agents plan, learn and act in the physical world. Explore his research on world models, humanoid robotics and self-improvement.">
+    <meta property="og:image" content="https://jomoukpe.me/assets/pp.jpeg">
+    <meta property="og:image:alt" content="Portrait of Josias Moukpe">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:creator" content="@jomoukpe">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +38,8 @@
     <link rel="stylesheet" href="css/academic.css">
 </head>
 
-<body>
+<body itemprop="mainEntity" itemscope itemtype="https://schema.org/Person" itemid="https://jomoukpe.me/#bio">
+    <link itemprop="url" href="https://jomoukpe.me/">
     <!-- Vertical Scroll Progress -->
     <div class="scroll-progress">
         <div class="scroll-progress-bar"></div>
@@ -87,10 +98,10 @@
                 <a href="https://github.com/ERUD1T3" class="nav-link" title="GitHub" target="_blank">
                     <i class="fab fa-github"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/jmoukpe/" class="nav-link" title="LinkedIn" target="_blank">
+                <a href="https://www.linkedin.com/in/jmoukpe/" class="nav-link" itemprop="sameAs" title="LinkedIn" target="_blank">
                     <i class="fab fa-linkedin"></i>
                 </a>
-                <a href="https://twitter.com/jomoukpe" class="nav-link" title="X/Twitter" target="_blank">
+                <a href="https://x.com/jomoukpe" class="nav-link" itemprop="sameAs" title="X/Twitter" target="_blank">
                     <i class="fab fa-x-twitter"></i>
                 </a>
             </div>
@@ -111,32 +122,10 @@
     <main class="main-content">
         <!-- Bio Section -->
         <section class="bio-section" id="bio">
-            <h1 class="page-name">Josias Moukpe</h1>
+            <h1 class="page-name" itemprop="name">Josias Moukpe</h1>
             <div class="bio-content">
-                <!-- <div class="bio-text">
-                    <p>
-                        Senior AI/ML scientist with a proven record of translating cutting-edge deep learning research
-                        into scalable, production-grade systems. Combines <a href="https://www.nasa.gov/" target="_blank">NASA</a>-honed scientific rigor with the agile
-                        execution of an <a href="https://www.nvidia.com/en-us/startups/" target="_blank">NVIDIA Inception</a> founder to design, build, and deploy robust end-to-end AI solutions.
-                    </p>
-                    <p>
-                        Currently a Ph.D. Candidate (ABD) at <a href="https://www.fit.edu/" target="_blank">Florida Institute of Technology</a> available for full-time work, 
-                        my expertise bridges rigorous research with practical product development. I have led initiatives in generative AI and autonomous systems at 
-                        <a href="https://www.nasa.gov/" target="_blank">NASA</a> and the <a href="https://www.algorithmicresearchgroup.com/" target="_blank">Algorithmic Research Group</a>
-                        (supported by an <a href="https://coefficientgiving.org/" target="_blank">Open Philanthropy / Coefficient Giving Grant</a>), 
-                        while previously spearheading R&D for AI-driven manufacturing solutions as Cofounder of 
-                        <a href="https://make-print.com/" target="_blank">Make-Print</a> (<a href="https://www.nvidia.com/en-us/startups/" target="_blank">NVIDIA Inception</a>).
-                    </p>
-                    <div class="bio-links">
-                        <a href="mailto:josiasmoukpe@gmail.com">josiasmoukpe@gmail.com</a>
-                        <span class="link-separator">/</span>
-                        <a href="assets/resume_cv.pdf" target="_blank">resume</a>
-                        <span class="link-separator">/</span>
-                        <a href="https://scholar.google.com/citations?user=W1DOvzUAAAAJ" target="_blank">scholar</a>
-                    </div>
-                </div> -->
                 <div class="bio-text">
-                    <p>
+                    <p itemprop="description">
                         AI Researcher and Founder building generalist agents along three axes: <b>world models</b>,
                         <b>humanoid robotics</b>, and <b>recursive self-improvement (RSI)</b>.
                         <br> Ex-<a href="https://www.nasa.gov/" target="_blank">NASA</a> Researcher and
@@ -163,19 +152,18 @@
                     <div class="bio-links">
                         <div class="link-group">
                             <a href="mailto:josiasmoukpe@gmail.com">josiasmoukpe@gmail.com</a>
-                            <span class="link-separator desktop-only">/</span>
+                            <a href="assets/resume_cv.pdf" target="_blank">Résumé</a>
                         </div>
                         <div class="link-group">
-                            <a href="assets/resume_cv.pdf" target="_blank">resume</a>
-                            <span class="link-separator">/</span>
-                            <a href="https://scholar.google.com/citations?user=W1DOvzUAAAAJ" target="_blank">scholar</a>
-                            <span class="link-separator">/</span>
-                            <a href="https://github.com/ERUD1T3" target="_blank">github</a>
+                            <a itemprop="sameAs" href="https://scholar.google.com/citations?user=W1DOvzUAAAAJ" target="_blank">Scholar</a>
+                            <a itemprop="sameAs" href="https://orcid.org/0009-0006-0040-8403" target="_blank">ORCID</a>
+                            <a itemprop="sameAs" href="https://github.com/ERUD1T3" target="_blank">GitHub</a>
+                            <a itemprop="sameAs" href="https://huggingface.co/erud1t3" target="_blank">Hugging Face</a>
                         </div>
                     </div>
                 </div>
                 <div class="bio-photo">
-                    <img src="assets/pp.jpeg" alt="Josias Moukpe" class="profile-photo">
+                    <img src="assets/pp.jpeg" alt="Josias Moukpe" class="profile-photo" itemprop="image">
                 </div>
             </div>
         </section>
@@ -447,7 +435,7 @@
                         Highly Imbalanced Regression with Tabular Data in SEP and Other Applications
                     </h3>
                     <p class="paper-authors">
-                        <strong>J. Moukpe</strong>, P. K. Chan, and M. Zhang
+                        <strong itemprop="alternateName">Josias K. Moukpe</strong>, P. K. Chan, and M. Zhang
                     </p>
                     <p class="paper-venue">24th IEEE International Conference on Machine Learning and Applications
                         (ICMLA), 2025</p>
@@ -506,7 +494,7 @@
                         LEVIOSA: Natural Language-Based UAV Trajectory Generation
                     </h3>
                     <p class="paper-authors">
-                        G. Aikins*, M. P. Dao*, <strong>J. Moukpe</strong>*, T. C. Eskridge, and K. Nguyen
+                        G. Aikins*, M. P. Dao*, <strong itemprop="alternateName">Koboyo Josias Moukpe</strong>*, T. C. Eskridge, and K. Nguyen
                     </p>
                     <p class="paper-venue">MDPI Electronics, Vol. 13, Issue 22 (Special Issue: Deep Learning for UAVs
                         and Drone Applications), 4508, 2024</p>
@@ -867,7 +855,7 @@
                 <a href="https://github.com/ERUD1T3" target="_blank"><i class="fab fa-github"></i> GitHub</a>
                 <a href="https://www.linkedin.com/in/jmoukpe/" target="_blank"><i class="fab fa-linkedin"></i>
                     LinkedIn</a>
-                <a href="https://twitter.com/jomoukpe" target="_blank"><i class="fab fa-x-twitter"></i> X/Twitter</a>
+                <a href="https://x.com/jomoukpe" target="_blank"><i class="fab fa-x-twitter"></i> X/Twitter</a>
             </div>
         </div>
     </div>
