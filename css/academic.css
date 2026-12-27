@@ -433,7 +433,6 @@ ul, ol {
 }
 
 .bio-text p {
-    text-wrap: pretty;
     margin-bottom: 1.25rem;
 }
 
